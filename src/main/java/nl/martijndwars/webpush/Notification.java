@@ -54,7 +54,7 @@ public class Notification {
     private final int ttl;
 
     private static final int ONE_DAY_DURATION_IN_SECONDS = 86400;
-    private static int DEFAULT_TTL = 28 * ONE_DAY_DURATION_IN_SECONDS;
+    private static int DEFAULT_TTL = System.getProperty("webpushTtl") != null ? Integer.parseInt(System.getProperty("webpushTtl")) : 28 * ONE_DAY_DURATION_IN_SECONDS;
 
     public Notification(String endpoint, ECPublicKey userPublicKey, byte[] userAuth, byte[] payload, int ttl, Urgency urgency, String topic) {
         this.endpoint = endpoint;
